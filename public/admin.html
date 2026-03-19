@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Admin Dashboard</title>
+<style>
+body { font-family: Arial; padding:20px; }
+.card {
+    border:1px solid #ccc;
+    padding:15px;
+    margin:10px;
+}
+button { margin-top:10px; }
+</style>
+</head>
+
+<body>
+
+<h1>Manager Dashboard</h1>
+<div id="complaints"></div>
+
+<script>
+function loadComplaints(){
+    fetch('http://localhost:3000/api/complaints')
+    .then(res => res.json())
+    .then(data => {
+        let html = '';
+
+        data.forEach(c => {
+            html += `
+            <div class="card">
+                <p><b>${c.name}</b> (${c.type})</p>
+                <p>${c.message}</p>
+                <p>Status: ${c.status}</p>
+                <button onclick="resolve('${c._id}')">Mark Resolved</button>
+            </div>`;
+        });
+
+        document.getElementById('complaints').innerHTML = html;
+    });
+}
+
+function resolve(id){
+    fetch(`http://localhost:3000/api/complaints/${id}`, {
+        method: 'PUT',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ status: "Resolved" })
+    })
+    .then(() => loadComplaints());
+}
+
+loadComplaints();
+</script>
+
+</body>
+</html>

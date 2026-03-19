@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Complaint Box</title>
+<style>
+body {
+    font-family: Arial;
+    background:#f4f4f4;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+.container {
+    background:white;
+    padding:30px;
+    border-radius:10px;
+    width:350px;
+}
+input, select, textarea {
+    width:100%;
+    margin:10px 0;
+    padding:10px;
+}
+button {
+    width:100%;
+    padding:10px;
+    background:black;
+    color:white;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<h2>Submit Complaint</h2>
+
+<input id="name" placeholder="Name">
+<input id="email" placeholder="Email">
+
+<select id="type">
+<option>Service</option>
+<option>Staff</option>
+<option>Product</option>
+</select>
+
+<textarea id="message" placeholder="Your complaint"></textarea>
+
+<button onclick="submitComplaint()">Submit</button>
+</div>
+
+<script>
+function submitComplaint(){
+    fetch('http://localhost:3000/api/complaints', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+            name: document.getElementById('name').value,
+            email: document.getElementById('email').value,
+            type: document.getElementById('type').value,
+            message: document.getElementById('message').value
+        })
+    })
+    .then(res => res.json())
+    .then(() => alert("Complaint Submitted"));
+}
+</script>
+
+</body>
+</html>
